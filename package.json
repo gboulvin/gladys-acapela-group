@@ -2,7 +2,7 @@
   "name": "gladys-acapela-group",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Acapela Group text-to-speech provider for Gladys Assistant.",
   "type": "module",
   "main": "index.js",
   "scripts": {

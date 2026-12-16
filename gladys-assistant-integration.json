@@ -1,179 +1,173 @@
 {
   "manifest_version": 1,
-  "type": "device",
+  "type": "tts",
   "name": "Acapela Group",
   "description": {
-    "en": "Voix européennes (dont voix d'enfants)",
-    "fr": "Intégration Acapela Group pour Gladys Assistant.",
-    "de": "Acapela Group-Integration für Gladys Assistant.",
-    "es": "Integración de Acapela Group para Gladys Assistant."
+    "en": "European voices, including child voices, for Gladys speech",
+    "fr": "Voix européennes, dont des voix d’enfants, pour la parole de Gladys",
+    "de": "Europäische Stimmen, auch Kinderstimmen, für die Sprache von Gladys",
+    "es": "Voces europeas, incluidas voces infantiles, para el habla de Gladys"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-acapela-group:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-acapela-group/main/cover.png",
   "categories": ["assistants"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
-      "key": "intro",
-      "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
-      },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
-    },
-    {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "key": "email",
+      "type": "string",
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "label": {
+        "en": "Acapela Cloud e-mail",
+        "fr": "E-mail Acapela Cloud",
+        "de": "Acapela-Cloud-E-Mail",
+        "es": "Correo de Acapela Cloud"
+      },
+      "description": {
+        "en": "E-mail of your Acapela Cloud account.",
+        "fr": "E-mail de votre compte Acapela Cloud.",
+        "de": "E-Mail Ihres Acapela-Cloud-Kontos.",
+        "es": "Correo de su cuenta de Acapela Cloud."
+      },
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "sie@beispiel.de",
+        "es": "usted@ejemplo.es"
+      }
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "key": "password",
+      "type": "secret",
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      }
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "default_voice",
+      "type": "string",
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+      "default": "Louise",
+      "label": {
+        "en": "Default voice",
+        "fr": "Voix par défaut",
+        "de": "Standardstimme",
+        "es": "Voz por defecto"
       },
+      "description": {
+        "en": "Used when no voice is set for the requested language.",
+        "fr": "Utilisée quand aucune voix n’est définie pour la langue demandée.",
+        "de": "Wird verwendet, wenn für die Sprache keine Stimme gesetzt ist.",
+        "es": "Se usa cuando no hay voz definida para el idioma pedido."
+      }
+    },
+    {
+      "key": "voice_fr",
+      "type": "string",
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": "Louise",
+      "label": {
+        "en": "French voice",
+        "fr": "Voix française",
+        "de": "Französische Stimme",
+        "es": "Voz francesa"
+      },
+      "description": {
+        "en": "Acapela voice name used for this language.",
+        "fr": "Nom de la voix Acapela utilisée pour cette langue.",
+        "de": "Name der Acapela-Stimme für diese Sprache.",
+        "es": "Nombre de la voz de Acapela usada para este idioma."
+      }
+    },
+    {
+      "key": "voice_en",
+      "type": "string",
+      "required": false,
+      "default": "Heather",
+      "label": {
+        "en": "English voice",
+        "fr": "Voix anglaise",
+        "de": "Englische Stimme",
+        "es": "Voz inglesa"
+      },
+      "description": {
+        "en": "Acapela voice name used for this language.",
+        "fr": "Nom de la voix Acapela utilisée pour cette langue.",
+        "de": "Name der Acapela-Stimme für diese Sprache.",
+        "es": "Nombre de la voz de Acapela usada para este idioma."
+      }
+    },
+    {
+      "key": "voice_de",
+      "type": "string",
+      "required": false,
+      "default": "Claudia",
+      "label": {
+        "en": "German voice",
+        "fr": "Voix allemande",
+        "de": "Deutsche Stimme",
+        "es": "Voz alemana"
+      },
+      "description": {
+        "en": "Acapela voice name used for this language.",
+        "fr": "Nom de la voix Acapela utilisée pour cette langue.",
+        "de": "Name der Acapela-Stimme für diese Sprache.",
+        "es": "Nombre de la voz de Acapela usada para este idioma."
+      }
+    },
+    {
+      "key": "voice_es",
+      "type": "string",
+      "required": false,
+      "default": "Alba",
+      "label": {
+        "en": "Spanish voice",
+        "fr": "Voix espagnole",
+        "de": "Spanische Stimme",
+        "es": "Voz española"
+      },
+      "description": {
+        "en": "Acapela voice name used for this language.",
+        "fr": "Nom de la voix Acapela utilisée pour cette langue.",
+        "de": "Name der Acapela-Stimme für diese Sprache.",
+        "es": "Nombre de la voz de Acapela usada para este idioma."
+      }
+    },
+    {
+      "key": "api_url",
+      "type": "string",
+      "required": false,
+      "default": "https://acapela-cloud.com/api",
+      "label": {
+        "en": "API address",
+        "fr": "Adresse de l’API",
+        "de": "API-Adresse",
+        "es": "Dirección de la API"
+      },
+      "description": {
+        "en": "Acapela Cloud API base URL; leave the default unless told otherwise.",
+        "fr": "URL de base de l’API Acapela Cloud ; gardez la valeur par défaut sauf indication contraire.",
+        "de": "Basis-URL der Acapela-Cloud-API; Standard beibehalten.",
+        "es": "URL base de la API de Acapela Cloud; deje el valor por defecto."
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
-    }
-  ],
-  "scene_triggers": [
-    {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
-      "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
-      },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
-        }
-      ],
-      "variables": [
-        {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
-        }
-      ]
-    }
-  ],
-  "scene_actions": [
-    {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
-      },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
-        }
-      ]
-    }
-  ],
-  "widgets": [
-    {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
-      },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "key": "test_connection",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      }
     }
   ]
 }
