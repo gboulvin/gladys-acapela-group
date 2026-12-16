@@ -12,6 +12,15 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Acapela Group integration, created from the Gladys JavaScript template.
+- Acapela Cloud text-to-speech provider (manifest `type: "tts"`): Gladys speaks with Acapela voices, chosen per language, with a default voice.
+- "Test the connection" action, and documentation in English, French, German and Spanish.
+
+### Changed
+
+- Checked the SDK: `@gladysassistant/integration-sdk` 0.16.1 is already the latest version.
+
+### Removed
+
+- The demo devices, weather driver, scene trigger, scene action and widget of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-acapela-group/commits/main

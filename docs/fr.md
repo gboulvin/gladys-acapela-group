@@ -1,21 +1,21 @@
 # Acapela Group
 
-Intégration Acapela Group pour Gladys Assistant.
+Voix européennes, dont des voix d'enfants, pour la parole de Gladys, via le service Acapela Cloud.
 
 ## Installation
 
 1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
 2. Cherchez **Acapela Group** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+3. Attendez le démarrage du conteneur.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Il faut un compte Acapela Cloud. Saisissez son e-mail et son mot de passe, puis choisissez une voix par langue (français, anglais, allemand, espagnol) et une voix par défaut pour les autres. **Tester la connexion** vérifie le compte : le mot de passe est stocké comme secret et jamais journalisé. L'intégration a besoin d'Internet (cloud uniquement).
 
 ## Utilisation
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+Dans Gladys, ouvrez la carte **Voix** de la page Intelligence artificielle et choisissez Acapela Group. Gladys parle alors avec cette voix dans l'action de scène « jouer une notification » et dans les réponses de l'assistant vocal. La voix suit la langue de l'utilisateur ; les textes sont limités à 2 000 caractères.
 
-## Aide
+## Scènes et tableaux de bord
 
-Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-acapela-group/issues).
+Cette intégration est un fournisseur de voix : elle n'ajoute ni déclencheur, ni action de scène, ni widget. Utilisez les actions de scène de Gladys pour la faire parler.
