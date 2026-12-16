@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
 ### Added
 
 - Acapela Cloud text-to-speech provider (manifest `type: "tts"`): Gladys speaks with Acapela voices, chosen per language, with a default voice.
@@ -23,4 +25,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, weather driver, scene trigger, scene action and widget of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-acapela-group/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-acapela-group/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-acapela-group/releases/tag/v1.1.0
