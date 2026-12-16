@@ -1,16 +1,18 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Demo Devices Template",
+  "name": "Acapela Group",
   "description": {
-    "en": "Starter template showing sensors, a switch, a dimmable light and a smart plug.",
-    "fr": "Template de démarrage : capteurs, interrupteur, lampe variable et prise connectée."
+    "en": "Voix européennes (dont voix d'enfants)",
+    "fr": "Intégration Acapela Group pour Gladys Assistant.",
+    "de": "Acapela Group-Integration für Gladys Assistant.",
+    "es": "Integración de Acapela Group para Gladys Assistant."
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/gladysassistant/integration-template-js:1.0.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-acapela-group:1.0.0",
   "gladys_version": ">=5.1.0",
-  "cover_image": "https://raw.githubusercontent.com/GladysAssistant/integration-template-js/master/cover.png",
-  "categories": ["lighting", "security", "environment"],
+  "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-acapela-group/main/cover.png",
+  "categories": ["assistants"],
   "transports": ["local", "cloud"],
   "config_schema": [
     {
