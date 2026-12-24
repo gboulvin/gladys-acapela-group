@@ -1,6 +1,6 @@
 {
   "name": "gladys-acapela-group",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Acapela Group text-to-speech provider for Gladys Assistant.",
   "type": "module",
